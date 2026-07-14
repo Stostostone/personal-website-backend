@@ -1,10 +1,28 @@
 package com.lowlystone.website.model;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
 public class Project {
 
     private Long id;
+    @NotBlank(message = "Project name cannot be blank")
+    @Size(
+            max = 100,
+            message = "Project name cannot exceed 100 characters"
+    )
     private String name;
+    @NotBlank(message = "Description cannot be blank")
+    @Size(
+            max = 500,
+            message = "Description cannot exceed 50 characters"
+    )
     private String description;
+    @NotBlank(message = "Technology cannot be blank")
+    @Size(
+            max = 200,
+            message = "Technology cannot exceed 200 characters"
+    )
     private String technology;
 
     public Project(){
@@ -22,11 +40,11 @@ public class Project {
         this.technology = technology;
     }
 
-    public long getId(){
+    public Long getId(){
         return id;
     }
 
-    public void setId(long id){
+    public void setId(Long id){
         this.id = id;
     }
 
